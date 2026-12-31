@@ -1,0 +1,34 @@
+theme = "hugo-theme-learn"
+baseURL = "https://anngyn.github.io/reinvent-2026-ops-agent-change-risk/"
+defaultContentLanguage = "en"
+
+[outputs]
+home = ["HTML", "RSS", "JSON"]
+
+[params]
+  themeVariant = "workshop"
+  editURL = "https://github.com/anngyn/reinvent-2026-ops-agent-change-risk/edit/main/content/"
+  description = "Catch Risky Changes with AWS Ops Agent: a hands-on workshop on a re:Invent 2026 launch"
+  author = "Nguyen An"
+  showVisitedLinks = true
+  disableBreadcrumb = false
+  disableNextPrev = false
+  disableLandingPageButton = true
+
+[Languages]
+[Languages.en]
+title = "Catch Risky Changes with AWS Ops Agent"
+weight = 1
+languageName = "English"
+
+[[Languages.en.menu.shortcuts]]
+name = "<i class='fab fa-github'></i> Code on GitHub"
+identifier = "github"
+url = "https://github.com/anngyn/reinvent-2026-ops-agent-change-risk"
+weight = 10
+
+[[Languages.en.menu.shortcuts]]
+name = "<i class='fas fa-flask'></i> Workshop 1: Governed fraud agent"
+identifier = "workshop1"
+url = "https://anngyn.github.io/reinvent-2026-governed-fraud-agent/"
+weight = 20
