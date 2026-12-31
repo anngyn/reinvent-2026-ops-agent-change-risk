@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#232f3e"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c7254e"/></marker>
+  </defs>
+  <rect width="900" height="470" fill="#ffffff"/>
+
+  <!-- left: changes -->
+  <rect x="20" y="40" width="200" height="120" rx="8" fill="#f2f3f3" stroke="#879196"/>
+  <text x="120" y="66" text-anchor="middle" font-weight="bold">code/sample-service</text>
+  <text x="120" y="88" text-anchor="middle">local git repo, 5 branches</text>
+  <text x="120" y="108" text-anchor="middle">change/1 ... change/5</text>
+  <text x="120" y="128" text-anchor="middle" fill="#545b64">not pushed anywhere</text>
+
+  <!-- supported path -->
+  <rect x="20" y="300" width="200" height="90" rx="8" fill="#fdf2f4" stroke="#c7254e" stroke-dasharray="6 4"/>
+  <text x="120" y="328" text-anchor="middle" font-weight="bold" fill="#c7254e">GitHub / GitLab repo</text>
+  <text x="120" y="350" text-anchor="middle" fill="#c7254e">connected to the space</text>
+  <text x="120" y="370" text-anchor="middle" fill="#c7254e">(App, OAuth or token)</text>
+
+  <!-- middle: agent space -->
+  <rect x="300" y="20" width="300" height="430" rx="10" fill="#f5f9ff" stroke="#0073bb"/>
+  <text x="450" y="46" text-anchor="middle" font-weight="bold" fill="#0073bb">Agent Space wsops-space (us-east-2)</text>
+  <rect x="325" y="64" width="250" height="56" rx="6" fill="#ffffff" stroke="#0073bb"/>
+  <text x="450" y="88" text-anchor="middle">AGENTS.md (team standards)</text>
+  <text x="450" y="108" text-anchor="middle" fill="#545b64">asset type agents_md, GENERIC</text>
+
+  <rect x="325" y="140" width="250" height="70" rx="6" fill="#ffffff" stroke="#0073bb"/>
+  <text x="450" y="166" text-anchor="middle" font-weight="bold">Chat (SendMessage)</text>
+  <text x="450" y="186" text-anchor="middle">pasted diff, 5 reviews</text>
+  <text x="450" y="203" text-anchor="middle" fill="#1d8102">ran: 17-31 s each</text>
+
+  <rect x="325" y="300" width="250" height="90" rx="6" fill="#ffffff" stroke="#0073bb"/>
+  <text x="450" y="326" text-anchor="middle" font-weight="bold">Code Change Risk Analysis</text>
+  <text x="450" y="346" text-anchor="middle" font-size="12">CODE_CHANGE_RISK_ANALYSIS task</text>
+  <text x="450" y="366" text-anchor="middle" fill="#c7254e">without a repo:</text>
+  <text x="450" y="384" text-anchor="middle" fill="#c7254e">"Request Permissions"</text>
+
+  <rect x="325" y="228" width="250" height="52" rx="6" fill="#ffffff" stroke="#0073bb"/>
+  <text x="450" y="250" text-anchor="middle">wsops-agentspace-role</text>
+  <text x="450" y="268" text-anchor="middle" fill="#545b64" font-size="12">AIDevOpsAgentAccessPolicy, read-only</text>
+
+  <!-- right: production -->
+  <rect x="665" y="60" width="225" height="330" rx="8" fill="#f2f8f0" stroke="#1d8102"/>
+  <text x="777" y="86" text-anchor="middle" font-weight="bold" fill="#1d8102">"Production"</text>
+  <text x="777" y="120" text-anchor="middle">Lambda wsops-orders-api</text>
+  <text x="777" y="160" text-anchor="middle">DynamoDB wsops-orders</text>
+  <text x="777" y="200" text-anchor="middle">wsops-orders-api-role</text>
+  <text x="777" y="218" text-anchor="middle" fill="#545b64">PutItem, GetItem only</text>
+  <text x="777" y="258" text-anchor="middle">alarm</text>
+  <text x="777" y="276" text-anchor="middle">wsops-order-write-failures</text>
+  <text x="777" y="294" text-anchor="middle" fill="#545b64">watches OrderWriteFailures</text>
+  <text x="777" y="330" text-anchor="middle">alarm</text>
+  <text x="777" y="348" text-anchor="middle">wsops-orders-api-errors</text>
+  <text x="777" y="366" text-anchor="middle" fill="#545b64">watches Lambda Errors</text>
+
+  <!-- arrows -->
+  <line x1="220" y1="100" x2="322" y2="170" stroke="#232f3e" stroke-width="2" marker-end="url(#a)"/>
+  <text x="228" y="150" fill="#232f3e">diff</text>
+  <line x1="120" y1="160" x2="120" y2="296" stroke="#c7254e" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#r)"/>
+  <text x="128" y="235" fill="#c7254e">push: owner's step</text>
+  <line x1="220" y1="345" x2="322" y2="345" stroke="#c7254e" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#r)"/>
+  <line x1="575" y1="254" x2="662" y2="220" stroke="#232f3e" stroke-width="2" marker-end="url(#a)"/>
+  <text x="590" y="225" fill="#232f3e">read</text>
+</svg>
