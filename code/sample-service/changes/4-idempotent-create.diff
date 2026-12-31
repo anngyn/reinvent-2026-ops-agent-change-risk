@@ -1,0 +1,54 @@
+diff --git a/src/handler.py b/src/handler.py
+index 6e8a05f..261ff66 100644
+--- a/src/handler.py
++++ b/src/handler.py
+@@ -30,20 +30,22 @@ def emit(metric_name, value=1):
+ 
+ 
+ def create_order(body):
+-    order = {
+-        "order_id": str(uuid.uuid4()),
+-        "customer_id": body["customer_id"],
+-        "sku": body["sku"],
+-        "quantity": int(body["quantity"]),
+-        "created_at": int(time.time()),
+-    }
++    # Clients retry on timeouts. Key the order on their idempotency key so a
++    # retried request updates the same order instead of creating a duplicate.
++    order_id = body.get("idempotency_key") or str(uuid.uuid4())
+     try:
+-        TABLE.put_item(Item=order)
++        TABLE.update_item(
++            Key={"order_id": order_id},
++            UpdateExpression="SET customer_id = :c, sku = :s, quantity = :q, "
++                             "created_at = if_not_exists(created_at, :t)",
++            ExpressionAttributeValues={":c": body["customer_id"], ":s": body["sku"],
++                                       ":q": int(body["quantity"]), ":t": int(time.time())},
++        )
+     except ClientError as err:
+         emit("OrderWriteFailures")
+         return {"statusCode": 502, "body": json.dumps({"error": err.response["Error"]["Code"]})}
+     emit("OrdersCreated")
+-    return {"statusCode": 201, "body": json.dumps({"order_id": order["order_id"]})}
++    return {"statusCode": 201, "body": json.dumps({"order_id": order_id})}
+ 
+ 
+ def get_order(order_id):
+diff --git a/tests/test_handler.py b/tests/test_handler.py
+index 3caa145..80e4e69 100644
+--- a/tests/test_handler.py
++++ b/tests/test_handler.py
+@@ -37,6 +37,13 @@ class CreateOrderTest(unittest.TestCase):
+         self.assertEqual(json.loads(resp["body"])["error"], "AccessDeniedException")
+         self.assertEqual(self.metrics(), ["OrderWriteFailures"])
+ 
++    def test_retry_with_same_key_reuses_order_id(self):
++        order = {"customer_id": "c-1", "sku": "book", "quantity": 1, "idempotency_key": "k-42"}
++        first = handler.handler({"action": "create", "order": order}, None)
++        second = handler.handler({"action": "create", "order": order}, None)
++        self.assertEqual(json.loads(first["body"])["order_id"], "k-42")
++        self.assertEqual(json.loads(second["body"])["order_id"], "k-42")
++
+     def test_unknown_action(self):
+         self.assertEqual(handler.handler({"action": "delete"}, None)["statusCode"], 400)
+ 

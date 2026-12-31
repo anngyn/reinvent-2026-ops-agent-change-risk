@@ -1,0 +1,36 @@
+diff --git a/src/handler.py b/src/handler.py
+index 6e8a05f..fe7f706 100644
+--- a/src/handler.py
++++ b/src/handler.py
+@@ -15,6 +15,8 @@ from botocore.exceptions import ClientError
+ TABLE = boto3.resource("dynamodb").Table(os.environ.get("TABLE_NAME", "wsops-orders"))
+ CLOUDWATCH = boto3.client("cloudwatch")
+ NAMESPACE = "WsOps/Orders"
++WRITE_ATTEMPTS = 3
++RETRYABLE = {"ProvisionedThroughputExceededException", "ThrottlingException", "InternalServerError"}
+ 
+ 
+ def emit(metric_name, value=1):
+@@ -37,11 +39,17 @@ def create_order(body):
+         "quantity": int(body["quantity"]),
+         "created_at": int(time.time()),
+     }
+-    try:
+-        TABLE.put_item(Item=order)
+-    except ClientError as err:
+-        emit("OrderWriteFailures")
+-        return {"statusCode": 502, "body": json.dumps({"error": err.response["Error"]["Code"]})}
++    for attempt in range(1, WRITE_ATTEMPTS + 1):
++        try:
++            TABLE.put_item(Item=order)
++            break
++        except ClientError as err:
++            code = err.response["Error"]["Code"]
++            if code in RETRYABLE and attempt < WRITE_ATTEMPTS:
++                time.sleep(attempt)  # back off 1 s, then 2 s
++                continue
++            emit("OrderWriteFailures")
++            return {"statusCode": 502, "body": json.dumps({"error": code})}
+     emit("OrdersCreated")
+     return {"statusCode": 201, "body": json.dumps({"order_id": order["order_id"]})}
+ 

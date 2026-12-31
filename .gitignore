@@ -7,3 +7,8 @@ __pycache__/
 public/
 resources/
 .hugo_build.lock
+aws-resources.log
+run-notes.md
+out/
+code/sample-service/repo/
+code/03-run-analysis/__pycache__/
