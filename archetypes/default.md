@@ -1,7 +1,5 @@
-+++
-title = "{{ replace .Name "-" " " | title }}"
-date =  {{ .Date }}
-weight = 5
-+++
-
-Lorem Ipsum.
+---
+title: "{{ replace .Name "-" " " | title }}"
+date: {{ .Date }}
+draft: true
+---

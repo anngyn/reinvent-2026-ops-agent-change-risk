@@ -1,9 +1,12 @@
-theme = "hugo-theme-learn"
 baseURL = "https://anngyn.github.io/reinvent-2026-ops-agent-change-risk/"
+relativeURLs = false
+canonifyURLs = false
 defaultContentLanguage = "en"
 
+theme = "hugo-theme-learn"
+
 [outputs]
-home = ["HTML", "RSS", "JSON"]
+home = [ "HTML", "RSS", "JSON"]
 
 [params]
   themeVariant = "workshop"
@@ -13,7 +16,6 @@ home = ["HTML", "RSS", "JSON"]
   showVisitedLinks = true
   disableBreadcrumb = false
   disableNextPrev = false
-  disableLandingPageButton = true
 
 [Languages]
 [Languages.en]
@@ -32,3 +34,8 @@ name = "<i class='fas fa-flask'></i> Workshop 1: Governed fraud agent"
 identifier = "workshop1"
 url = "https://anngyn.github.io/reinvent-2026-governed-fraud-agent/"
 weight = 20
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
